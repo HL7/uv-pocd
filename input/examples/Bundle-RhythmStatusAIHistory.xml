@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Bundle xmlns="http://hl7.org/fhir">
+  <id value="RhythmStatusAIHistory"/>
+  <type value="history"/>
+  <timestamp value="2021-07-09T11:35:10+02:00"/>
+  <total value="2"/>
+  <entry>
+    <fullUrl value="http://example.org/fhir/Observation/RhythmStatusEnumerationObservation"/>
+    <resource>
+      <Observation>
+        <id value="RhythmStatusEnumerationObservation"/>
+        <meta>
+          <versionId value="1"/>
+          <lastUpdated value="2021-07-09T11:33:24+02:00"/>
+          <profile value="http://hl7.org/fhir/uv/pocd/StructureDefinition/EnumerationObservation"/>
+        </meta>
+        <status value="final"/>
+        <code>
+          <coding>
+            <system value="urn:iso:std:iso:11073:10101"/>
+            <code value="184327"/>
+            <display value="MDC_ECG_STAT_RHY"/>
+          </coding>
+        </code>
+        <subject>
+          <reference value="Patient/SomePatient"/>
+        </subject>
+        <effectiveDateTime value="2021-07-09T11:33:24+02:00"/>
+        <valueCodeableConcept>
+          <coding>
+            <system value="urn:iso:std:iso:11073:10101"/>
+            <code value="147474"/>
+            <display value="MDC_ECG_SINUS_RHY"/>
+          </coding>
+          <text value="Sinus rhythm"/>
+        </valueCodeableConcept>
+        <device>
+          <reference value="DeviceMetric/RhythmStatusEnumerationDeviceMetric"/>
+        </device>
+      </Observation>
+    </resource>
+    <request>
+      <method value="POST"/>
+      <url value="Observation"/>
+    </request>
+    <response>
+      <status value="201 Created"/>
+      <location value="http://example.org/fhir/Observation/RhythmStatusEnumerationObservation/_history/1"/>
+      <etag value="W/&quot;1&quot;"/>
+      <lastModified value="2021-07-09T11:33:24+02:00"/>
+    </response>
+  </entry>
+  <entry>
+    <fullUrl value="http://example.org/fhir/Observation/RhythmStatusEnumerationObservation"/>
+    <resource>
+      <Observation>
+        <id value="RhythmStatusEnumerationObservation"/>
+        <meta>
+          <versionId value="2"/>
+          <lastUpdated value="2021-07-09T11:35:10+02:00"/>
+          <profile value="http://hl7.org/fhir/uv/pocd/StructureDefinition/EnumerationObservation"/>
+          <security>
+            <system value="http://terminology.hl7.org/CodeSystem/v3-ActCode"/>
+            <code value="PROCESSINLINELABEL"/>
+            <display value="process inline security label"/>
+          </security>
+          <security>
+            <system value="http://terminology.hl7.org/CodeSystem/v3-ObservationValue"/>
+            <code value="AIAST"/>
+            <display value="Artificial Intelligence asserted"/>
+          </security>
+        </meta>
+        <status value="final"/>
+        <code>
+          <coding>
+            <system value="urn:iso:std:iso:11073:10101"/>
+            <code value="184327"/>
+            <display value="MDC_ECG_STAT_RHY"/>
+          </coding>
+        </code>
+        <subject>
+          <reference value="Patient/SomePatient"/>
+        </subject>
+        <effectiveDateTime value="2021-07-09T11:33:24+02:00"/>
+        <valueCodeableConcept>
+          <coding>
+            <system value="urn:iso:std:iso:11073:10101"/>
+            <code value="147474"/>
+            <display value="MDC_ECG_SINUS_RHY"/>
+          </coding>
+          <text value="Sinus rhythm"/>
+        </valueCodeableConcept>
+        <interpretation>
+          <extension url="http://hl7.org/fhir/uv/security-label-ds4p/StructureDefinition/extension-inline-sec-label">
+            <valueCoding>
+              <system value="http://terminology.hl7.org/CodeSystem/v3-ObservationValue"/>
+              <code value="AIAST"/>
+              <display value="Artificial Intelligence asserted"/>
+            </valueCoding>
+          </extension>
+          <coding>
+            <system value="http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation"/>
+            <code value="A"/>
+            <display value="Abnormal"/>
+          </coding>
+          <text value="Intermittent atrial fibrillation identified in the linked 24-hour recording"/>
+        </interpretation>
+        <device>
+          <reference value="DeviceMetric/RhythmStatusEnumerationDeviceMetric"/>
+        </device>
+        <derivedFrom>
+          <reference value="DocumentReference/AmbulatoryECGRecording"/>
+        </derivedFrom>
+      </Observation>
+    </resource>
+    <request>
+      <method value="PUT"/>
+      <url value="Observation/RhythmStatusEnumerationObservation"/>
+    </request>
+    <response>
+      <status value="200 OK"/>
+      <location value="http://example.org/fhir/Observation/RhythmStatusEnumerationObservation/_history/2"/>
+      <etag value="W/&quot;2&quot;"/>
+      <lastModified value="2021-07-09T11:35:10+02:00"/>
+    </response>
+  </entry>
+</Bundle>

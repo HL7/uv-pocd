@@ -213,9 +213,11 @@ The same source-to-target pattern applies to additional IEEE 11073 content: iden
 
 An AI function that is part of the MDS may be represented as a Device conforming to the [AI Transparency IG](http://hl7.org/fhir/uv/aitransparency) AI Device profile and linked beneath the MDS. When it is used to interpret Observation resources, keep the source measurement's `Observation.device` reference to its DeviceMetric: it identifies the metric that produced the measurement and lets consumers follow the device hierarchy for context. Replacing it with the AI Device would lose that context and confuse the measurement source with the AI contributor, which should instead be identified as the Provenance agent. 
 
-When AI adds an interpretation to an existing Observation, record it in `Observation.interpretation`; when AI creates a distinct finding, use a separate Observation linked to its source with `derivedFrom`.
+When AI adds an interpretation to an existing Observation, record it in `Observation.interpretation`; label the updated resource with `AIAST`, and use the `inline-sec-label` extension on the interpretation to identify the AI-authored element. Include `PROCESSINLINELABEL` in `meta.security` so consumers know to inspect inline labels. When AI creates a distinct finding, use a separate Observation linked to its source with `derivedFrom`.
 
 The [AI Transparency example](ai-transparency.html) illustrates a 24-hour ambulatory ECG analysis detecting intermittent atrial fibrillation beyond a point-in-time sinus-rhythm status, with a coded finding, episode details, model-confidence score, and identified model version.
+
+The [rhythm Observation history example](Bundle-RhythmStatusAIHistory.html) shows the original gateway version followed by an AI-updated version, with Provenance targeting `Observation.interpretation`.
 
 The AI Transparency IG defines the `AIAST` security label and its AI Provenance profile; use them to mark each AI-influenced Observation and identify the AI Device, source Observations, and affected Observations. For a worked example with linked Device, Observation, and Provenance resources, see [AI Transparency Support](ai-transparency.html). Model cards and prompts may be described as additional transparency context; they are not included in this example.
 

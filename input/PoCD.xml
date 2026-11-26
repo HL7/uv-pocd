@@ -420,6 +420,14 @@
     </resource>
     <resource>
       <reference>
+        <reference value="Bundle/RhythmStatusAIHistory"/>
+      </reference>
+      <name value="AI-updated rhythm Observation history example"/>
+      <description value="History Bundle showing the gateway-reported Observation and its later AI-interpreted version with inline security labeling."/>
+      <exampleBoolean value="true"/>
+    </resource>
+    <resource>
+      <reference>
         <reference value="Observation/ECGSampleArrayObservation"/>
       </reference>
       <name value="ECG Sample Array observation example"/>
@@ -455,7 +463,7 @@
         <reference value="Provenance/AIRhythmInterpretation"/>
       </reference>
       <name value="AI rhythm interpretation provenance example"/>
-      <description value="Example of AI Provenance linking the AI Device and the AI-derived assessment."/>
+      <description value="Example of AI Provenance linking the AI Device, derived assessment, and an element-level rhythm interpretation update."/>
       <exampleCanonical value="http://hl7.org/fhir/uv/aitransparency/StructureDefinition/AI-Provenance"/>
     </resource>
     <resource>

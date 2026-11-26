@@ -7,7 +7,13 @@
   <target>
     <reference value="Observation/AIRhythmAssessment"/>
   </target>
-  <recorded value="2021-07-09T11:33:24+02:00"/>
+  <target>
+    <extension url="http://hl7.org/fhir/StructureDefinition/targetPath">
+      <valueString value="Observation.interpretation"/>
+    </extension>
+    <reference value="Observation/RhythmStatusEnumerationObservation/_history/2"/>
+  </target>
+  <recorded value="2021-07-09T11:35:10+02:00"/>
   <reason>
     <coding>
       <system value="http://terminology.hl7.org/CodeSystem/v3-ObservationValue"/>
@@ -16,7 +22,7 @@
     </coding>
   </reason>
   <activity>
-    <text value="Longitudinal ambulatory ECG analysis for intermittent atrial fibrillation"/>
+    <text value="Longitudinal ECG analysis and interpretation of the device-reported rhythm"/>
   </activity>
   <agent>
     <type>
