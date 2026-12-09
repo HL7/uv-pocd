@@ -138,6 +138,11 @@ The following excerpt from the [Heart Rate Numeric Observation example](Observat
         "display": "Heart rate"
       },
       {
+        "system": "http://loinc.org",
+        "code": "8897-1",
+        "display": "QRS complex Ventricles by EKG"
+      },
+      {
         "system": "http://snomed.info/sct",
         "code": "364075005",
         "display": "Heart rate"

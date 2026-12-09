@@ -12,10 +12,53 @@ For the build log, see https://build.fhir.org/ig/HL7/uv-pocd/build.log
 For validation output, see https://build.fhir.org/ig/HL7/uv-pocd/qa.html
 
 ### Local Build
-Install the FHIR IG Publisher and Jekyll as described in the [IG Publisher Documentation](http://wiki.hl7.org/index.php?title=IG_Publisher_Documentation#Installing).
+Install Java, [SUSHI](https://fshschool.org/docs/sushi/installation/), and
+[Jekyll](https://jekyllrb.com/docs/installation/). Clone this repository and run
+the commands below from the `uv-pocd` directory. The Publisher invokes SUSHI
+and Jekyll as part of the build.
 
-Clone the Git repository to your local file system: `git clone https://github.com/HL7/uv-pocd.git`  
-In the `uv-pocd` directory, run the publisher with control file as argument: `java -jar org.hl7.fhir.igpublisher.jar -ig ig.ini` or use the provided scripts to perform a local build:
-- `_updatePublisher.bat` and `_genonce.bat` performs a local build in a Windows environment.  
-- `./_updatePublisher.sh` and `./_genonce.sh` performs a local build in a Linux/Unix environment.
-When completed, point your browser to `index.html` in the `uv-pocd/output` directory.
+#### Install or update the Publisher
+
+On macOS or Linux, download the latest Publisher to a shared directory outside
+the repository. Run the same command again to update it:
+
+```sh
+mkdir -p "$HOME/.fhir/tools/publisher"
+curl -fL https://github.com/HL7/fhir-ig-publisher/releases/latest/download/publisher.jar \
+  -o "$HOME/.fhir/tools/publisher/publisher.jar.new" &&
+  mv "$HOME/.fhir/tools/publisher/publisher.jar.new" "$HOME/.fhir/tools/publisher/publisher.jar"
+```
+
+On Windows, use PowerShell:
+
+```powershell
+New-Item -ItemType Directory -Force "$HOME\.fhir\tools\publisher" | Out-Null
+Invoke-WebRequest https://github.com/HL7/fhir-ig-publisher/releases/latest/download/publisher.jar `
+  -OutFile "$HOME\.fhir\tools\publisher\publisher.jar.new"
+if ($?) {
+  Move-Item -Force "$HOME\.fhir\tools\publisher\publisher.jar.new" "$HOME\.fhir\tools\publisher\publisher.jar"
+}
+```
+
+These commands download the latest release without verifying its checksum. For
+a controlled environment, use an approved release and verify its checksum
+against a trusted, independently obtained value before running it.
+
+#### Build and check
+
+From the repository root, run:
+
+```sh
+java -jar "$HOME/.fhir/tools/publisher/publisher.jar" -ig .
+```
+
+In PowerShell, use:
+
+```powershell
+java -jar "$HOME\.fhir\tools\publisher\publisher.jar" -ig .
+```
+
+The first build, or a build after clearing the cache, may need to download
+dependencies. Open `output/index.html` to review the IG and inspect
+`output/qa.txt` for errors, warnings, information messages, and broken links.
+A successful command exit does not necessarily mean that QA reports no errors.

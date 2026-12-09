@@ -31,10 +31,9 @@ jobs:
       
       - name: Install IG publisher
         run: |
-          chmod +x ./_updatePublisher.sh
-          ./_updatePublisher.sh -y
+          curl --fail --location --show-error --silent \
+            https://github.com/HL7/fhir-ig-publisher/releases/latest/download/publisher.jar \
+            --output "$RUNNER_TEMP/publisher.jar"
 
       - name: Validate IG
-        run: |
-          chmod +x ./_genonce.sh
-          ./_genonce.sh
+        run: java -Dfile.encoding=UTF-8 -jar "$RUNNER_TEMP/publisher.jar" -ig .
