@@ -12,9 +12,6 @@ This element does not match any known slice defined in the profile http://hl7.or
 # Moving code systems and URLs to THO will be discussed in the near future. For now, these warnings can be ignored safely.
 Most code systems defined in HL7 IGs will need to move to THO later during the process. Consider giving this code system a THO URL now (See https://confluence.hl7.org/display/TSMG/Terminology+Play+Book, and/or talk to TSMG)
 
-# Publisher sends a server-owned MDC CodeSystem back as a tx-resource: https://github.com/hapifhir/org.hl7.fhir.core/issues/2937
-Error from https://tx.fhir.org/r4: Error: This server supports the code system urn:iso:std:iso:11073:10101|2024-12-05 itself, so it is not to be sent (as a tx-resource): leave it out, and the server uses its own. Only a user who is logged in, with the role 'upload-special-code-systems', may send it. If you believe you really need to, consult the server's administrator (grahameg@gmail.com)
-
 # extension used in FHIR core R4 that is now deprecated - this warning can be ignored safely
 The extension http://hl7.org/fhir/StructureDefinition/elementdefinition-maxValueSet|5.4.1 is deprecated with the note: 'Use additionalBinding extension or element instead'
 
