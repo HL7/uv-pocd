@@ -19,9 +19,15 @@
     <start value="2021-07-09T11:33:23+02:00"/>
     <end value="2021-07-09T11:33:24+02:00"/>
   </effectivePeriod>
+  <note>
+    <text value="Synthetic one-second waveform excerpt for this example; the full recording is represented by DocumentReference/AmbulatoryECGRecording."/>
+  </note>
   <device>
     <reference value="DeviceMetric/ECGSampleArrayDeviceMetric"/>
   </device>
+  <derivedFrom>
+    <reference value="DocumentReference/AmbulatoryECGRecording"/>
+  </derivedFrom>
   <component>
     <code>
       <coding>

@@ -12,11 +12,20 @@ This element does not match any known slice defined in the profile http://hl7.or
 # Moving code systems and URLs to THO will be discussed in the near future. For now, these warnings can be ignored safely.
 Most code systems defined in HL7 IGs will need to move to THO later during the process. Consider giving this code system a THO URL now (See https://confluence.hl7.org/display/TSMG/Terminology+Play+Book, and/or talk to TSMG)
 
+# The 11073 MDC ValueSets intentionally filter concepts by partition; the terminology ecosystem does not recognize this code-system property.
+The property 'partition' is not known for the system 'urn:iso:std:iso:11073:10101', so may not be understood by the terminology ecosystem. Known properties for this system: concept,code,status,inactive,effectiveDate,deprecationDate,retirementDate,notSelectable,synonym,comment,itemWeight
+
 # extension used in FHIR core R4 that is now deprecated - this warning can be ignored safely
 The extension http://hl7.org/fhir/StructureDefinition/elementdefinition-maxValueSet|5.4.1 is deprecated with the note: 'Use additionalBinding extension or element instead'
 
 # Publisher process choice - can safely be ignored
 The value set expansion is too large, and only a subset has been displayed
+
+# The Publisher reports its version selection for the unversioned reference range meaning code system.
+Pinned the version of http://terminology.hl7.org/CodeSystem/referencerange-meaning to 1.0.1 from choices of 0.1.0 (hl7.terminology#5.1.0), 1.0.1 (hl7.terminology.r4#7.5.0)
+
+# The Publisher reports its version selection for the observation interpretation code system.
+Pinned the version of http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation to 4.0.0 from choices of 2.1.0 (hl7.terminology#5.1.0), 4.0.0 (hl7.terminology.r4#7.5.0)
 
 # These profiles are only used to define mappings and are not intended to be used for validation. These warnings can be ignored safely.
 Observation is labeled as an abstract type, but no concrete descendants were found (check definitions - this is usually an error unless concrete definitions are in some other package)

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Device xmlns="http://hl7.org/fhir">
+  <id value="AIRhythmInterpretationDevice"/>
+  <meta>
+    <profile value="http://hl7.org/fhir/uv/aitransparency/StructureDefinition/AI-Device"/>
+  </meta>
+  <identifier>
+    <system value="http://example.org/pocd/ai-device"/>
+    <value value="ambulatory-af-episode-detector-4.2.1"/>
+  </identifier>
+  <status value="active"/>
+  <manufacturer value="Example Medical Systems"/>
+  <deviceName>
+    <name value="Ambulatory ECG AF episode detector"/>
+    <type value="model-name"/>
+  </deviceName>
+  <type>
+    <coding>
+      <system value="http://terminology.hl7.org/CodeSystem/AIdeviceTypeCS"/>
+      <code value="Artificial-Intelligence"/>
+    </coding>
+  </type>
+  <version>
+    <value value="4.2.1"/>
+  </version>
+  <parent>
+    <reference value="Device/PhysioMonitorMdsDevice"/>
+  </parent>
+</Device>

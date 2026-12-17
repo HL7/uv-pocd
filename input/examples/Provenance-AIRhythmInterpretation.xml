@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Provenance xmlns="http://hl7.org/fhir">
+  <id value="AIRhythmInterpretation"/>
+  <meta>
+    <profile value="http://hl7.org/fhir/uv/aitransparency/StructureDefinition/AI-Provenance"/>
+  </meta>
+  <target>
+    <reference value="Observation/AIRhythmAssessment"/>
+  </target>
+  <target>
+    <extension url="http://hl7.org/fhir/StructureDefinition/targetPath">
+      <valueString value="Observation.interpretation"/>
+    </extension>
+    <reference value="Observation/RhythmStatusEnumerationObservation/_history/2"/>
+  </target>
+  <recorded value="2021-07-09T11:35:10+02:00"/>
+  <reason>
+    <coding>
+      <system value="http://terminology.hl7.org/CodeSystem/v3-ObservationValue"/>
+      <code value="AIAST"/>
+      <display value="Artificial Intelligence asserted"/>
+    </coding>
+  </reason>
+  <activity>
+    <text value="Longitudinal ECG analysis and interpretation of the device-reported rhythm"/>
+  </activity>
+  <agent>
+    <type>
+      <coding>
+        <system value="http://terminology.hl7.org/CodeSystem/provenance-participant-type"/>
+        <code value="author"/>
+        <display value="Author"/>
+      </coding>
+    </type>
+    <role>
+      <coding>
+        <system value="http://terminology.hl7.org/CodeSystem/AIdeviceTypeCS"/>
+        <code value="Artificial-Intelligence"/>
+      </coding>
+    </role>
+    <who>
+      <reference value="Device/AIRhythmInterpretationDevice"/>
+    </who>
+  </agent>
+</Provenance>
