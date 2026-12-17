@@ -39,7 +39,7 @@
   <dependsOn>
     <uri value="http://hl7.org/fhir/uv/aitransparency/ImplementationGuide/hl7.fhir.uv.aitransparency"/>
     <packageId value="hl7.fhir.uv.aitransparency"/>
-    <version value="1.0.0-ballot"/>
+    <version value="1.0.0"/>
   </dependsOn>
   <definition>
     <resource>
