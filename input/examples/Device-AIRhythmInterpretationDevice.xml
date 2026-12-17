@@ -16,7 +16,7 @@
   </deviceName>
   <type>
     <coding>
-      <system value="http://hl7.org/fhir/uv/aitransparency/CodeSystem/AIdeviceTypeCS"/>
+      <system value="http://terminology.hl7.org/CodeSystem/AIdeviceTypeCS"/>
       <code value="Artificial-Intelligence"/>
     </coding>
   </type>

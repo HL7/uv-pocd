@@ -32,6 +32,12 @@
         <display value="Author"/>
       </coding>
     </type>
+    <role>
+      <coding>
+        <system value="http://terminology.hl7.org/CodeSystem/AIdeviceTypeCS"/>
+        <code value="Artificial-Intelligence"/>
+      </coding>
+    </role>
     <who>
       <reference value="Device/AIRhythmInterpretationDevice"/>
     </who>
